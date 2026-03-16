@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaAI Guard — AI-Powered Pharmacovigilance Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   DESIGN SYSTEM — Clinical Precision meets Deep Space
+   Palette: Deep navy / Clinical white / Bioluminescent teal / Alert amber
+   ═══════════════════════════════════════════════ */
+:root {
+  --ink:       #0A0E1A;
+  --navy:      #0D1B3E;
+  --deep:      #091429;
+  --teal:      #00C9A7;
+  --teal-dim:  #007A66;
+  --teal-glow: rgba(0,201,167,0.18);
+  --amber:     #F5A623;
+  --rose:      #FF4D6D;
+  --sky:       #38BDF8;
+  --white:     #F0F4FF;
+  --muted:     #8A9BB5;
+  --card:      rgba(255,255,255,0.04);
+  --border:    rgba(255,255,255,0.08);
+  --border-t:  rgba(0,201,167,0.3);
+  --radius:    12px;
+  --serif:     'DM Serif Display', Georgia, serif;
+  --sans:      'DM Sans', sans-serif;
+  --mono:      'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── Background noise texture ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw;
+  height: 64px;
+  background: rgba(9,20,41,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--serif); font-size: 1.3rem; color: var(--white);
+  text-decoration: none; letter-spacing: -0.01em;
+}
+.nav-logo-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.4)} }
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  color: var(--muted); font-size: 0.85rem; text-decoration: none;
+  font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--teal); color: var(--ink); border: none;
+  padding: 8px 22px; border-radius: 6px; font-size: 0.85rem;
+  font-weight: 600; cursor: pointer; font-family: var(--sans);
+  letter-spacing: 0.02em; transition: all 0.2s;
+}
+.nav-cta:hover { background: #00e6c0; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,201,167,0.4); }
+
+/* ── PAGE SECTIONS ── */
+section { position: relative; z-index: 1; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 100px 5vw 80px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,201,167,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,201,167,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black, transparent);
+}
+
+.hero-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); pointer-events: none;
+}
+.orb-1 { width: 600px; height: 600px; background: rgba(0,201,167,0.07); top: -100px; left: 50%; transform: translateX(-50%); }
+.orb-2 { width: 400px; height: 400px; background: rgba(56,189,248,0.06); bottom: 0; right: -100px; }
+.orb-3 { width: 300px; height: 300px; background: rgba(245,166,35,0.05); bottom: 100px; left: -50px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,201,167,0.1); border: 1px solid var(--border-t);
+  color: var(--teal); padding: 6px 16px; border-radius: 100px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 28px;
+  animation: fade-up 0.6s ease both;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  max-width: 900px;
+  animation: fade-up 0.7s 0.1s ease both;
+}
+.hero-title em {
+  font-style: italic; color: var(--teal);
+  text-shadow: 0 0 60px rgba(0,201,167,0.4);
+}
+
+.hero-sub {
+  max-width: 580px; color: var(--muted); font-size: 1.1rem;
+  margin: 24px auto 40px; font-weight: 300;
+  animation: fade-up 0.7s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  animation: fade-up 0.7s 0.3s ease both;
+}
+
+.btn-primary {
+  background: var(--teal); color: var(--ink);
+  padding: 14px 32px; border-radius: 8px; border: none;
+  font-size: 0.95rem; font-weight: 700; cursor: pointer;
+  font-family: var(--sans); letter-spacing: 0.01em;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: #00e6c0; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,201,167,0.4); }
+
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 14px 32px; border-radius: 8px; border: 1px solid var(--border);
+  font-size: 0.95rem; font-weight: 500; cursor: pointer;
+  font-family: var(--sans); letter-spacing: 0.01em;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.05); }
+
+.hero-stats {
+  display: flex; gap: 48px; margin-top: 72px; flex-wrap: wrap; justify-content: center;
+  animation: fade-up 0.7s 0.4s ease both;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: var(--serif); font-size: 2.5rem; color: var(--white);
+  letter-spacing: -0.03em; line-height: 1;
+}
+.stat-num span { color: var(--teal); }
+.stat-label { color: var(--muted); font-size: 0.8rem; margin-top: 4px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+
+@keyframes fade-up {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── PIPELINE FLOW ── */
+#pipeline {
+  padding: 100px 5vw;
+  background: var(--deep);
+}
+
+.section-label {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 16px;
+}
+.section-sub { color: var(--muted); font-size: 1rem; max-width: 540px; font-weight: 300; }
+
+.pipeline-grid {
+  display: flex; gap: 0; margin-top: 64px; position: relative;
+  overflow-x: auto; padding-bottom: 8px;
+}
+
+.pipeline-step {
+  flex: 1; min-width: 160px; text-align: center; position: relative;
+}
+
+.pipeline-step::after {
+  content: '→';
+  position: absolute; right: -14px; top: 28px;
+  color: var(--teal-dim); font-size: 1.2rem; z-index: 2;
+}
+.pipeline-step:last-child::after { display: none; }
+
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--card); border: 1px solid var(--border-t);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  font-family: var(--mono); font-size: 0.8rem; color: var(--teal);
+  position: relative; z-index: 1;
+  transition: all 0.3s;
+}
+.pipeline-step:hover .step-num {
+  background: var(--teal-glow); box-shadow: 0 0 20px var(--teal-glow);
+}
+.step-icon { font-size: 1.4rem; margin-bottom: 8px; }
+.step-name { font-weight: 600; font-size: 0.85rem; color: var(--white); }
+.step-tech { color: var(--muted); font-size: 0.75rem; font-family: var(--mono); margin-top: 4px; }
+
+/* ── FEATURES ── */
+#features { padding: 100px 5vw; }
+
+.features-header { max-width: 560px; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1px;
+  margin-top: 64px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--border);
+}
+
+.feature-card {
+  background: var(--ink);
+  padding: 36px;
+  transition: all 0.3s;
+  cursor: default;
+}
+.feature-card:hover { background: rgba(0,201,167,0.04); }
+
+.feature-icon {
+  width: 44px; height: 44px;
+  background: var(--teal-glow); border: 1px solid var(--border-t);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 20px;
+}
+.feature-name { font-weight: 600; font-size: 1rem; margin-bottom: 8px; }
+.feature-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+.feature-tag {
+  display: inline-block; margin-top: 14px;
+  background: rgba(0,201,167,0.08); color: var(--teal);
+  padding: 3px 10px; border-radius: 4px;
+  font-size: 0.72rem; font-weight: 600; font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+/* ── DASHBOARD PREVIEW ── */
+#dashboard-preview {
+  padding: 100px 5vw;
+  background: var(--deep);
+}
+
+.preview-header { text-align: center; margin-bottom: 60px; }
+
+.dashboard-mock {
+  background: #0B1426;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+  max-width: 1100px; margin: 0 auto;
+}
+
+.mock-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
+  background: #060E1E;
+  border-bottom: 1px solid var(--border);
+}
+.mock-dots { display: flex; gap: 6px; }
+.mock-dots span {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.d1 { background: #FF5F56; }
+.d2 { background: #FFBD2E; }
+.d3 { background: #27C93F; }
+.mock-title { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); }
+.mock-user { display: flex; align-items: center; gap: 8px; }
+.mock-avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--teal-glow); border: 1px solid var(--border-t); display:flex; align-items:center; justify-content:center; font-size:0.7rem; }
+
+.mock-body { display: flex; min-height: 520px; }
+
+.mock-sidebar {
+  width: 200px; min-width: 200px;
+  background: #08111F;
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+}
+.sidebar-logo { padding: 0 18px 20px; font-family: var(--serif); font-size: 1rem; color: var(--teal); border-bottom: 1px solid var(--border); }
+.sidebar-nav { padding: 16px 0; }
+.sidebar-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 18px; font-size: 0.78rem; color: var(--muted);
+  cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent;
+}
+.sidebar-item.active {
+  color: var(--teal); background: rgba(0,201,167,0.06);
+  border-left-color: var(--teal);
+}
+.sidebar-item:hover:not(.active) { color: var(--white); background: rgba(255,255,255,0.03); }
+.sidebar-icon { font-size: 0.9rem; }
+
+.mock-main { flex: 1; padding: 28px; }
+.mock-page-title { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 24px; color: var(--white); }
+
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+.kpi-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+}
+.kpi-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.kpi-val { font-family: var(--serif); font-size: 1.6rem; color: var(--white); }
+.kpi-change { font-size: 0.7rem; margin-top: 4px; }
+.up { color: var(--teal); }
+.down { color: var(--rose); }
+
+.chart-row { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+.chart-box {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px;
+}
+.chart-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 16px; font-weight: 500; }
+.bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 80px; }
+.bar {
+  flex: 1; border-radius: 4px 4px 0 0;
+  background: linear-gradient(to top, var(--teal-dim), var(--teal));
+  opacity: 0.8; transition: opacity 0.2s;
+}
+.bar:hover { opacity: 1; }
+
+.donut-placeholder {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: conic-gradient(var(--teal) 0deg 200deg, var(--sky) 200deg 280deg, var(--amber) 280deg 340deg, rgba(255,255,255,0.1) 340deg 360deg);
+  margin: 0 auto 12px;
+  position: relative;
+}
+.donut-placeholder::after {
+  content: ''; position: absolute; inset: 22px;
+  border-radius: 50%; background: #0B1426;
+}
+.donut-legend { display: flex; flex-direction: column; gap: 5px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.68rem; color: var(--muted); }
+.legend-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+/* ── SCREENS SECTION ── */
+#screens { padding: 100px 5vw; }
+.screens-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.tab {
+  padding: 8px 20px; border-radius: 100px;
+  border: 1px solid var(--border); color: var(--muted);
+  font-size: 0.82rem; font-weight: 500; cursor: pointer;
+  transition: all 0.2s; background: transparent;
+  font-family: var(--sans);
+}
+.tab.active { background: var(--teal); color: var(--ink); border-color: var(--teal); font-weight: 700; }
+.tab:hover:not(.active) { border-color: rgba(255,255,255,0.2); color: var(--white); }
+
+.screen-content { display: none; }
+.screen-content.active { display: block; }
+
+.screen-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  align-items: start;
+}
+.screen-desc h3 { font-family: var(--serif); font-size: 1.8rem; margin-bottom: 12px; }
+.screen-desc p { color: var(--muted); line-height: 1.7; margin-bottom: 16px; font-size: 0.92rem; }
+.screen-features { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.screen-features li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 0.88rem; color: var(--muted);
+}
+.screen-features li::before { content: '◆'; color: var(--teal); font-size: 0.5rem; margin-top: 6px; flex-shrink: 0; }
+
+.screen-mock {
+  background: #0B1426; border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* Login mock */
+.login-mock {
+  padding: 48px 40px;
+  background: linear-gradient(135deg, #08111F 0%, #0D1B3E 100%);
+  min-height: 360px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 20px;
+}
+.login-logo { font-family: var(--serif); font-size: 1.4rem; color: var(--teal); margin-bottom: 4px; }
+.login-sub { font-size: 0.75rem; color: var(--muted); }
+.mock-input {
+  width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: 8px; padding: 11px 14px; color: var(--muted);
+  font-size: 0.82rem; font-family: var(--sans);
+}
+.mock-btn {
+  width: 100%; background: var(--teal); color: var(--ink);
+  border: none; border-radius: 8px; padding: 12px;
+  font-weight: 700; font-size: 0.85rem; font-family: var(--sans); cursor: pointer;
+}
+.sso-btn {
+  width: 100%; background: transparent; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+  font-size: 0.8rem; font-family: var(--sans); cursor: pointer;
+}
+
+/* ADR extraction mock */
+.adr-mock { padding: 20px; }
+.adr-upload {
+  border: 1px dashed var(--border-t); border-radius: 10px;
+  padding: 20px; text-align: center; margin-bottom: 14px;
+  background: rgba(0,201,167,0.03);
+}
+.upload-icon { font-size: 1.6rem; margin-bottom: 6px; }
+.upload-text { font-size: 0.75rem; color: var(--muted); }
+.adr-result-header { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.entity-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
+}
+.entity-type {
+  padding: 3px 8px; border-radius: 4px;
+  font-size: 0.65rem; font-weight: 700; font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+.drug-tag { background: rgba(56,189,248,0.12); color: var(--sky); }
+.reaction-tag { background: rgba(255,77,109,0.12); color: var(--rose); }
+.demo-tag { background: rgba(245,166,35,0.12); color: var(--amber); }
+.entity-text { font-size: 0.8rem; color: var(--white); }
+.entity-code { font-size: 0.7rem; color: var(--muted); font-family: var(--mono); margin-left: auto; }
+
+/* Analytics mock */
+.analytics-mock { padding: 20px; }
+.analytics-header { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+.trend-line-placeholder {
+  height: 60px; position: relative; margin-bottom: 16px;
+}
+.trend-line-placeholder svg { width: 100%; height: 100%; }
+.signal-rows { display: flex; flex-direction: column; gap: 6px; }
+.signal-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--card); border-radius: 6px; padding: 8px 12px;
+}
+.signal-drug { font-size: 0.75rem; color: var(--white); }
+.signal-ror { font-size: 0.75rem; font-family: var(--mono); }
+.high { color: var(--rose); }
+.med { color: var(--amber); }
+.low { color: var(--teal); }
+
+/* ICSR mock */
+.icsr-mock { padding: 20px; }
+.icsr-section { margin-bottom: 14px; }
+.icsr-section-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--teal); margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid rgba(0,201,167,0.15); }
+.icsr-row { display: grid; grid-template-columns: 1fr 2fr; gap: 6px; margin-bottom: 5px; }
+.icsr-label { font-size: 0.7rem; color: var(--muted); }
+.icsr-val { font-size: 0.7rem; color: var(--white); font-family: var(--mono); }
+.icsr-actions { display: flex; gap: 8px; margin-top: 16px; }
+.icsr-btn { flex: 1; padding: 9px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; font-family: var(--sans); cursor: pointer; border: none; }
+.icsr-export { background: var(--teal); color: var(--ink); }
+.icsr-review { background: transparent; color: var(--muted); border: 1px solid var(--border) !important; border: none; }
+
+/* Admin mock */
+.admin-mock { padding: 20px; }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.admin-table td { font-size: 0.75rem; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--white); }
+.role-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.65rem; font-weight: 600; }
+.admin-role { background: rgba(255,77,109,0.12); color: var(--rose); }
+.analyst-role { background: rgba(56,189,248,0.12); color: var(--sky); }
+.reviewer-role { background: rgba(0,201,167,0.12); color: var(--teal); }
+.status-on { color: var(--teal); font-size: 0.7rem; }
+.status-off { color: var(--muted); font-size: 0.7rem; }
+
+/* ── TECH STACK ── */
+#tech { padding: 100px 5vw; background: var(--deep); }
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1px; margin-top: 60px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.tech-card { background: var(--deep); padding: 28px 24px; }
+.tech-layer { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); margin-bottom: 10px; font-weight: 600; }
+.tech-stack-list { display: flex; flex-direction: column; gap: 6px; }
+.tech-item { font-size: 0.82rem; color: var(--white); display: flex; align-items: center; gap: 8px; }
+.tech-item::before { content: ''; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--teal-dim); flex-shrink: 0; }
+
+/* ── PRICING ── */
+#pricing { padding: 100px 5vw; }
+.pricing-header { text-align: center; margin-bottom: 60px; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 960px; margin: 0 auto; }
+
+.plan-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 36px 32px;
+  position: relative; transition: all 0.3s;
+}
+.plan-card:hover { transform: translateY(-4px); }
+.plan-card.featured {
+  border-color: var(--teal);
+  background: rgba(0,201,167,0.05);
+}
+.plan-card.featured::before {
+  content: 'MOST POPULAR';
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--teal); color: var(--ink);
+  padding: 3px 14px; border-radius: 100px;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+}
+.plan-name { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.plan-price { font-family: var(--serif); font-size: 2.8rem; color: var(--white); line-height: 1; margin-bottom: 4px; }
+.plan-price span { font-family: var(--sans); font-size: 1rem; color: var(--muted); }
+.plan-cases { font-size: 0.8rem; color: var(--muted); margin-bottom: 24px; }
+.plan-features-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.plan-features-list li { font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+.plan-features-list li::before { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+.plan-btn {
+  width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: transparent; color: var(--white); font-family: var(--sans);
+  font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.plan-btn:hover { background: rgba(255,255,255,0.06); }
+.plan-card.featured .plan-btn { background: var(--teal); color: var(--ink); border-color: var(--teal); }
+.plan-card.featured .plan-btn:hover { background: #00e6c0; }
+
+/* ── DATA STRUCTURE ── */
+#data-model { padding: 100px 5vw; background: var(--deep); }
+.tables-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 60px; }
+.db-table {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.db-table-header {
+  background: rgba(0,201,167,0.08); border-bottom: 1px solid var(--border);
+  padding: 12px 16px; display: flex; align-items: center; gap: 8px;
+}
+.db-table-name { font-family: var(--mono); font-size: 0.85rem; color: var(--teal); font-weight: 600; }
+.db-icon { font-size: 0.9rem; }
+.db-fields { padding: 12px 16px; display: flex; flex-direction: column; gap: 7px; }
+.db-field { display: flex; justify-content: space-between; align-items: center; }
+.field-name { font-family: var(--mono); font-size: 0.74rem; color: var(--white); }
+.field-type { font-size: 0.68rem; color: var(--muted); font-family: var(--mono); }
+.pk { color: var(--amber); }
+.fk { color: var(--sky); }
+
+/* ── BUSINESS IMPACT ── */
+#impact { padding: 100px 5vw; }
+.impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 60px; align-items: center; }
+.impact-stats { display: flex; flex-direction: column; gap: 24px; }
+.impact-stat {
+  display: flex; gap: 20px; align-items: flex-start;
+}
+.impact-num {
+  font-family: var(--serif); font-size: 3rem; color: var(--teal); line-height: 1;
+  min-width: 100px; letter-spacing: -0.03em;
+}
+.impact-text h4 { font-weight: 600; margin-bottom: 4px; }
+.impact-text p { font-size: 0.85rem; color: var(--muted); }
+
+.roi-card {
+  background: var(--card); border: 1px solid var(--border-t);
+  border-radius: 16px; padding: 36px;
+}
+.roi-title { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 24px; }
+.roi-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.roi-row:last-of-type { border-bottom: none; }
+.roi-label { color: var(--muted); }
+.roi-val { font-weight: 600; font-family: var(--mono); }
+.roi-total { display: flex; justify-content: space-between; padding: 16px; background: rgba(0,201,167,0.08); border-radius: 8px; margin-top: 16px; }
+.roi-total .roi-label { color: var(--white); font-weight: 600; }
+.roi-total .roi-val { color: var(--teal); font-size: 1.1rem; }
+
+/* ── FAERS INTEGRATION ── */
+#faers { padding: 100px 5vw; background: var(--deep); }
+.faers-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.faers-desc h3 { font-family: var(--serif); font-size: 1.6rem; margin-bottom: 16px; }
+.faers-desc p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+.endpoint-box {
+  background: #08111F; border: 1px solid var(--border-t);
+  border-radius: 10px; padding: 16px; font-family: var(--mono); font-size: 0.78rem;
+  color: var(--teal); margin-top: 16px;
+}
+.endpoint-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.faers-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.faers-stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px;
+  text-align: center;
+}
+.faers-stat-num { font-family: var(--serif); font-size: 1.8rem; color: var(--teal); }
+.faers-stat-label { font-size: 0.73rem; color: var(--muted); margin-top: 4px; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 60px 5vw 40px;
+  border-top: 1px solid var(--border);
+  background: var(--deep);
+}
+.footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; margin-bottom: 48px; }
+.footer-brand { max-width: 300px; }
+.footer-brand-name { font-family: var(--serif); font-size: 1.3rem; color: var(--teal); margin-bottom: 8px; }
+.footer-brand-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+.footer-col h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--white); margin-bottom: 14px; font-weight: 600; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-col ul li a { color: var(--muted); font-size: 0.82rem; text-decoration: none; transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--teal); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border); }
+.footer-copy { font-size: 0.78rem; color: var(--muted); }
+.footer-badges { display: flex; gap: 10px; }
+.compliance-badge {
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: 5px; padding: 4px 10px;
+  font-size: 0.65rem; font-weight: 600; color: var(--muted); letter-spacing: 0.04em;
+}
+
+/* ── USER ROLES ── */
+#roles { padding: 100px 5vw; }
+.roles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+.role-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 32px; transition: all 0.3s;
+}
+.role-card:hover { border-color: var(--border-t); transform: translateY(-3px); }
+.role-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.role-icon { font-size: 1.6rem; }
+.role-name { font-family: var(--serif); font-size: 1.1rem; }
+.role-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 18px; line-height: 1.6; }
+.role-perms { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.role-perms li { font-size: 0.82rem; display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.role-perms li::before { content: '→'; color: var(--teal); font-size: 0.7rem; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--teal-dim); border-radius: 3px; }
+
+/* ── FEATURES TABLE ── */
+#features-table { padding: 100px 5vw; background: var(--deep); }
+.feat-table { width: 100%; border-collapse: collapse; margin-top: 48px; }
+.feat-table th { text-align: left; padding: 14px 16px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); border-bottom: 1px solid var(--border); }
+.feat-table td { padding: 14px 16px; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+.feat-name { font-weight: 600; color: var(--white); }
+.feat-desc-cell { color: var(--muted); line-height: 1.5; }
+.feat-value { color: var(--teal); font-size: 0.82rem; }
+.feat-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ── UTIL ── */
+.w-full { width: 100%; }
+.container { max-width: 1200px; margin: 0 auto; }
+.mt-4 { margin-top: 16px; }
+.text-teal { color: var(--teal); }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    PharmaAI Guard
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#screens">Platform</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#impact">Impact</a>
+    <a href="#faers">FAERS</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('screens').scrollIntoView({behavior:'smooth'})">Request Demo</button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+
+  <div class="badge">
+    <span>●</span> AI-Powered Pharmacovigilance SaaS
+  </div>
+
+  <h1 class="hero-title">
+    Reduce PV Reporting Time<br>by <em>50%</em> with AI
+  </h1>
+
+  <p class="hero-sub">
+    Automated ADR extraction, MedDRA coding, and E2B-compliant ICSR submission — purpose-built for pharmaceutical companies, CROs, and regulatory consulting firms.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#screens" class="btn-primary">Explore Platform →</a>
+    <a href="#pricing" class="btn-outline">View Pricing</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num"><span>55</span>%</div>
+      <div class="stat-label">Time Reduction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span>90</span>%</div>
+      <div class="stat-label">F1-Score Accuracy</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span>31</span>M</div>
+      <div class="stat-label">FAERS Cases Indexed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">E2B</div>
+      <div class="stat-label">R3 Compliant Export</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span>24</span>/7</div>
+      <div class="stat-label">AI Processing</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PIPELINE FLOW ══ -->
+<section id="pipeline">
+  <div class="container">
+    <div class="section-label">Automated Workflow</div>
+    <h2 class="section-title">Five Stages.<br>Zero Manual Bottlenecks.</h2>
+    <p class="section-sub">Every case flows through an AI-powered pipeline from raw text to regulatory-ready E2B submission.</p>
+
+    <div class="pipeline-grid">
+      <div class="pipeline-step">
+        <div class="step-num">01</div>
+        <div class="step-icon">📥</div>
+        <div class="step-name">Text Ingestion</div>
+        <div class="step-tech">FAERS · EHR · PDF</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">02</div>
+        <div class="step-icon">🧠</div>
+        <div class="step-name">NER Extraction</div>
+        <div class="step-tech">BioBERT · NLP</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">03</div>
+        <div class="step-icon">🏷️</div>
+        <div class="step-name">MedDRA Coding</div>
+        <div class="step-tech">PT Mapping v26.0</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">04</div>
+        <div class="step-icon">✅</div>
+        <div class="step-name">Validation</div>
+        <div class="step-tech">ICH E2B Rules</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">05</div>
+        <div class="step-icon">📤</div>
+        <div class="step-name">E2B Export</div>
+        <div class="step-tech">FDA ESG · EVWEB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ USER ROLES ══ -->
+<section id="roles">
+  <div class="container">
+    <div class="section-label">Access Control</div>
+    <h2 class="section-title">Built for Every<br>PV Team Member</h2>
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-title-row">
+          <span class="role-icon">🔬</span>
+          <span class="role-name">PV Analyst</span>
+        </div>
+        <p class="role-desc">The primary day-to-day user responsible for processing incoming safety reports through the AI pipeline.</p>
+        <ul class="role-perms">
+          <li>Upload and process ADR source documents</li>
+          <li>Review AI-extracted entities</li>
+          <li>Edit MedDRA coding suggestions</li>
+          <li>Generate ICSR drafts</li>
+          <li>Initiate E2B export submissions</li>
+          <li>Access personal case queue and analytics</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-title-row">
+          <span class="role-icon">👨‍⚕️</span>
+          <span class="role-name">Medical Reviewer</span>
+        </div>
+        <p class="role-desc">Senior physician or safety officer responsible for clinical review and final sign-off before regulatory submission.</p>
+        <ul class="role-perms">
+          <li>Review and approve ICSR drafts</li>
+          <li>Override or confirm AI causality suggestions</li>
+          <li>Access full case narrative view</li>
+          <li>Flag cases for escalation or signal investigation</li>
+          <li>View team-level analytics dashboard</li>
+          <li>Sign off E2B submissions (digital signature)</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <div class="role-title-row">
+          <span class="role-icon">⚙️</span>
+          <span class="role-name">Administrator</span>
+        </div>
+        <p class="role-desc">IT or compliance officer managing the platform configuration, user provisioning, and audit governance.</p>
+        <ul class="role-perms">
+          <li>Full user management (RBAC provisioning)</li>
+          <li>Configure regulatory profiles (FDA/EMA/PMDA)</li>
+          <li>Access immutable audit log</li>
+          <li>Manage MedDRA dictionary version updates</li>
+          <li>Configure AI model confidence thresholds</li>
+          <li>Export compliance and validation reports</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES CARDS ══ -->
+<section id="features">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-label">Core Capabilities</div>
+      <h2 class="section-title">Everything Your PV<br>Team Needs</h2>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <div class="feature-name">AI ADR Extraction</div>
+        <div class="feature-desc">BioBERT-powered Named Entity Recognition extracts drugs, reactions, dosages, and demographics from any free-text source with 92% precision.</div>
+        <div class="feature-tag">BioBERT · NER</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏷️</div>
+        <div class="feature-name">Automated MedDRA Coding</div>
+        <div class="feature-desc">Semantic + rule-based mapping of extracted terms to MedDRA Preferred Terms with confidence scoring and human-override capability.</div>
+        <div class="feature-tag">MedDRA v26.0</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <div class="feature-name">ICSR Generation</div>
+        <div class="feature-desc">Automated construction of structured Individual Case Safety Reports with all mandatory ICH E2B(R3) fields populated from AI extraction output.</div>
+        <div class="feature-tag">ICH E2B(R3)</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📤</div>
+        <div class="feature-name">E2B XML Export</div>
+        <div class="feature-desc">Schema-validated E2B(R3) XML generation with direct integration to FDA ESG and EMA EVWEB submission gateways.</div>
+        <div class="feature-tag">FDA ESG · EVWEB</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-name">Safety Signal Analytics</div>
+        <div class="feature-desc">Real-time disproportionality analysis (ROR, PRR) powered by live FAERS data integration, with interactive trend visualisation.</div>
+        <div class="feature-tag">openFDA API</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-name">Regulatory Compliance</div>
+        <div class="feature-desc">Built-in 21 CFR Part 11 compliant audit trail, electronic signature support, and configurable regulatory profiles for FDA, EMA, and PMDA.</div>
+        <div class="feature-tag">21 CFR Part 11</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <div class="feature-name">FAERS Integration</div>
+        <div class="feature-desc">Direct query access to 31M+ FAERS reports via openFDA API for signal benchmarking and population-level adverse event context.</div>
+        <div class="feature-tag">openFDA REST API</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <div class="feature-name">Duplicate Detection</div>
+        <div class="feature-desc">Probabilistic and deterministic matching algorithms identify and suppress duplicate case submissions before they reach regulatory databases.</div>
+        <div class="feature-tag">ML Deduplication</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-name">API-First Architecture</div>
+        <div class="feature-desc">RESTful API with full Swagger documentation enables integration with existing Argus, ARISg, and SafetyConnectome safety databases.</div>
+        <div class="feature-tag">REST API · Webhooks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES TABLE ══ -->
+<section id="features-table">
+  <div class="container">
+    <div class="section-label">Platform Features</div>
+    <h2 class="section-title">Full Feature Reference</h2>
+    <table class="feat-table">
+      <thead>
+        <tr>
+          <th style="width:22%">Feature</th>
+          <th style="width:48%">Description</th>
+          <th style="width:30%">Business Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="feat-name">AI ADR Extraction</td><td class="feat-desc-cell">BioBERT NER identifies drugs, adverse reactions, dosage, and demographics from FAERS reports, EHR notes, and literature with 92% precision</td><td class="feat-value">Eliminates manual reading time; 68% faster per case</td></tr>
+        <tr><td class="feat-name">Automated MedDRA Coding</td><td class="feat-desc-cell">Two-stage semantic + rule-based mapping to MedDRA PT terms with confidence scores and human override; auto-updated to MedDRA v26.0</td><td class="feat-value">Consistent coding; reduces inter-analyst variability by 80%</td></tr>
+        <tr><td class="feat-name">ICSR Generation</td><td class="feat-desc-cell">Structured E2B(R3) XML draft generated automatically with all mandatory fields; side-by-side review workspace for PV scientists</td><td class="feat-value">Reduces ICSR preparation time from 90 to 40 min/case</td></tr>
+        <tr><td class="feat-name">E2B Export</td><td class="feat-desc-cell">Schema-validated XML with direct API integration to FDA ESG, EMA EVWEB, and PMDA submission portals; audit-ready export logs</td><td class="feat-value">15-day expedited submission compliance; zero format errors</td></tr>
+        <tr><td class="feat-name">Safety Signal Analytics</td><td class="feat-desc-cell">In-platform ROR and PRR disproportionality analysis with interactive FAERS trend charts, filterable by drug, reaction, year, and geography</td><td class="feat-value">Early signal detection; reduces time-to-action on safety signals</td></tr>
+        <tr><td class="feat-name">Regulatory Compliance Monitor</td><td class="feat-desc-cell">Automated SLA tracking, 7-day and 15-day deadline alerts, 21 CFR Part 11 electronic signature, and immutable audit log for inspection readiness</td><td class="feat-value">Prevents regulatory penalties; supports GxP inspection preparation</td></tr>
+        <tr><td class="feat-name">FAERS Data Integration</td><td class="feat-desc-cell">Real-time and batch queries to openFDA FAERS API (2004–2024); drug name standardisation via DiAna dictionary; local 24-hour cache</td><td class="feat-value">31M case context for signal benchmarking and competitive intelligence</td></tr>
+        <tr><td class="feat-name">Duplicate Detection</td><td class="feat-desc-cell">Probabilistic patient-drug-reaction-date matching with configurable similarity threshold; flagging of likely duplicates before submission</td><td class="feat-value">Reduces duplicate submissions; improves FAERS signal quality</td></tr>
+        <tr><td class="feat-name">Multi-source Ingestion</td><td class="feat-desc-cell">Supports FAERS CSV/ASCII, HL7 FHIR EHR data, PDF literature, and direct API push from third-party safety databases</td><td class="feat-value">Single platform for all safety data sources; eliminates siloed workflows</td></tr>
+        <tr><td class="feat-name">Role-Based Access Control</td><td class="feat-desc-cell">Granular RBAC with three primary roles (Analyst, Reviewer, Admin) and configurable permissions; SSO via SAML 2.0 and OAuth 2.0</td><td class="feat-value">Enterprise security governance; SOC 2 Type II compliance-ready</td></tr>
+        <tr><td class="feat-name">REST API & Webhooks</td><td class="feat-desc-cell">Full OpenAPI 3.0 documented REST API enabling integration with Argus Safety, ARISg, SafetyConnectome, and custom internal systems</td><td class="feat-value">Seamless integration into existing PV infrastructure</td></tr>
+        <tr><td class="feat-name">Analytics & Reporting</td><td class="feat-desc-cell">Executive dashboard with case volume KPIs, SLA compliance rate, processing time trend, ADR category distribution, and exportable PDF/CSV reports</td><td class="feat-value">Management visibility; supports PV system CAPA and performance reporting</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══ DASHBOARD PREVIEW ══ -->
+<section id="dashboard-preview">
+  <div class="container">
+    <div class="preview-header">
+      <div class="section-label">Live Platform Preview</div>
+      <h2 class="section-title">The Dashboard at a Glance</h2>
+    </div>
+
+    <div class="dashboard-mock">
+      <div class="mock-topbar">
+        <div class="mock-dots">
+          <span class="d1"></span><span class="d2"></span><span class="d3"></span>
+        </div>
+        <div class="mock-title">PharmaAI Guard — Dashboard · v1.0</div>
+        <div class="mock-user">
+          <div class="mock-avatar">DR</div>
+          <span style="font-size:0.72rem;color:var(--muted)">Dr. R. Sharma · Medical Reviewer</span>
+        </div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-sidebar">
+          <div class="sidebar-logo">⚕ PharmaAI</div>
+          <div class="sidebar-nav">
+            <div class="sidebar-item active"><span class="sidebar-icon">◼</span> Dashboard</div>
+            <div class="sidebar-item"><span class="sidebar-icon">📥</span> ADR Extraction</div>
+            <div class="sidebar-item"><span class="sidebar-icon">📋</span> ICSR Builder</div>
+            <div class="sidebar-item"><span class="sidebar-icon">📤</span> E2B Export</div>
+            <div class="sidebar-item"><span class="sidebar-icon">📊</span> Analytics</div>
+            <div class="sidebar-item"><span class="sidebar-icon">🔗</span> FAERS Explorer</div>
+            <div class="sidebar-item"><span class="sidebar-icon">⚙️</span> Admin Panel</div>
+          </div>
+        </div>
+        <div class="mock-main">
+          <div class="mock-page-title">Good morning, Dr. Sharma</div>
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-label">Cases Today</div>
+              <div class="kpi-val">47</div>
+              <div class="kpi-change up">↑ 12 from yesterday</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Process Time</div>
+              <div class="kpi-val">38<span style="font-size:0.9rem">m</span></div>
+              <div class="kpi-change up">↓ 55% vs manual</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">SLA Compliance</div>
+              <div class="kpi-val">98<span style="font-size:0.9rem">%</span></div>
+              <div class="kpi-change up">↑ 3% this month</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Pending Review</div>
+              <div class="kpi-val">9</div>
+              <div class="kpi-change down">⚠ 3 urgent</div>
+            </div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-box">
+              <div class="chart-title">CASE VOLUME — LAST 30 DAYS</div>
+              <div class="bar-chart">
+                <div class="bar" style="height:40%"></div>
+                <div class="bar" style="height:55%"></div>
+                <div class="bar" style="height:48%"></div>
+                <div class="bar" style="height:70%"></div>
+                <div class="bar" style="height:62%"></div>
+                <div class="bar" style="height:80%"></div>
+                <div class="bar" style="height:74%"></div>
+                <div class="bar" style="height:90%"></div>
+                <div class="bar" style="height:85%"></div>
+                <div class="bar" style="height:95%"></div>
+                <div class="bar" style="height:88%"></div>
+                <div class="bar" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title">ADR CATEGORY MIX</div>
+              <div class="donut-placeholder"></div>
+              <div class="donut-legend">
+                <div class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Oncology 36%</div>
+                <div class="legend-item"><span class="legend-dot" style="background:var(--sky)"></span>Cardiovascular 22%</div>
+                <div class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>CNS 17%</div>
+                <div class="legend-item"><span class="legend-dot" style="background:rgba(255,255,255,0.2)"></span>Other 25%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SCREEN WALKTHROUGHS ══ -->
+<section id="screens">
+  <div class="container">
+    <div class="section-label">Platform Screens</div>
+    <h2 class="section-title" style="margin-bottom:40px">Six Screens.<br>Complete Workflow.</h2>
+
+    <div class="screens-tabs">
+      <button class="tab active" onclick="showScreen('login',this)">Login</button>
+      <button class="tab" onclick="showScreen('dashboard',this)">Dashboard</button>
+      <button class="tab" onclick="showScreen('adr',this)">ADR Extraction</button>
+      <button class="tab" onclick="showScreen('icsr',this)">ICSR Builder</button>
+      <button class="tab" onclick="showScreen('analytics',this)">Analytics</button>
+      <button class="tab" onclick="showScreen('admin',this)">Admin Panel</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="screen-content active" id="sc-login">
+      <div class="screen-layout">
+        <div class="screen-desc">
+          <h3>Secure Login &<br>Authentication</h3>
+          <p>Enterprise-grade authentication with multi-factor authentication, SSO via SAML 2.0/OAuth 2.0, and role-based routing. Users are directed to their role-specific workspace immediately upon authentication.</p>
+          <ul class="screen-features">
+            <li>Email/password with MFA (TOTP or SMS)</li>
+            <li>Single Sign-On integration (Okta, Azure AD, Google Workspace)</li>
+            <li>Role-based dashboard routing on login</li>
+            <li>Session timeout and IP-whitelisting for enterprise clients</li>
+            <li>Compliant with 21 CFR Part 11 electronic identity controls</li>
+          </ul>
+        </div>
+        <div class="screen-mock">
+          <div class="login-mock">
+            <div class="login-logo">⚕ PharmaAI Guard</div>
+            <div class="login-sub" style="margin-bottom:24px">AI-Powered Pharmacovigilance Platform</div>
+            <input class="mock-input" value="analyst@pharmacompany.com" readonly style="margin-bottom:10px">
+            <input class="mock-input" value="••••••••••••" readonly style="margin-bottom:10px">
+            <button class="mock-btn" style="margin-bottom:10px">Sign In Securely</button>
+            <button class="sso-btn">🔒 Continue with SSO (SAML 2.0)</button>
+            <div style="font-size:0.7rem;color:var(--muted);margin-top:12px">Protected by MFA · 21 CFR Part 11 Compliant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="screen-content" id="sc-dashboard">
+      <div class="screen-layout">
+        <div class="screen-desc">
+          <h3>Command Center<br>Dashboard</h3>
+          <p>The primary landing page after login. A metrics-first interface giving PV teams instant visibility into case queue status, SLA compliance, processing time trends, and ADR category distribution.</p>
+          <ul class="screen-features">
+            <li>Real-time KPI widgets: cases, time, SLA, pending reviews</li>
+            <li>30-day case volume bar chart with hover tooltips</li>
+            <li>ADR category donut chart with therapeutic area breakdown</li>
+            <li>Priority-flagged case queue with urgency indicators</li>
+            <li>Quick-action buttons: New Case, Upload, FAERS Explorer</li>
+            <li>Role-personalised morning briefing summary</li>
+          </ul>
+        </div>
+        <div class="screen-mock">
+          <div class="adr-mock" style="padding:20px">
+            <div style="font-size:0.78rem;color:var(--muted);margin-bottom:14px;font-weight:600">CASE QUEUE — TODAY</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid rgba(255,77,109,0.3);border-radius:8px;padding:10px 14px">
+                <div><div style="font-size:0.78rem;font-weight:600">CASE-2026-04821</div><div style="font-size:0.7rem;color:var(--muted)">Pembrolizumab · Pneumonitis</div></div>
+                <div><span style="background:rgba(255,77,109,0.15);color:var(--rose);font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:4px">URGENT 7-DAY</span></div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+                <div><div style="font-size:0.78rem;font-weight:600">CASE-2026-04820</div><div style="font-size:0.7rem;color:var(--muted)">Warfarin · GI Haemorrhage</div></div>
+                <div><span style="background:rgba(245,166,35,0.15);color:var(--amber);font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:4px">15-DAY</span></div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+                <div><div style="font-size:0.78rem;font-weight:600">CASE-2026-04819</div><div style="font-size:0.7rem;color:var(--muted)">Metformin · Lactic Acidosis</div></div>
+                <div><span style="background:rgba(0,201,167,0.12);color:var(--teal);font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:4px">IN REVIEW</span></div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px">
+                <div><div style="font-size:0.78rem;font-weight:600">CASE-2026-04818</div><div style="font-size:0.7rem;color:var(--muted)">Adalimumab · Injection Site Rxn</div></div>
+                <div><span style="background:rgba(255,255,255,0.06);color:var(--muted);font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:4px">AI PENDING</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADR EXTRACTION -->
+    <div class="screen-content" id="sc-adr">
+      <div class="screen-layout">
+        <div class="screen-desc">
+          <h3>AI ADR Extraction<br>Interface</h3>
+          <p>The core extraction workspace. Upload any source document—EHR note, FAERS report, or published literature. BioBERT processes the text and returns colour-coded entity extractions with MedDRA PT mappings in seconds.</p>
+          <ul class="screen-features">
+            <li>Drag-and-drop document upload (PDF, CSV, TXT, FHIR)</li>
+            <li>Colour-coded entity highlighting: drug (blue), reaction (red), demographics (amber)</li>
+            <li>Real-time BioBERT NER processing with confidence scores</li>
+            <li>MedDRA PT auto-mapping for each extracted reaction</li>
+            <li>Field-level manual edit and correction capability</li>
+            <li>Side-by-side source and extraction view</li>
+          </ul>
+        </div>
+        <div class="screen-mock">
+          <div class="adr-mock">
+            <div class="adr-upload">
+              <div class="upload-icon">📂</div>
+              <div class="upload-text" style="font-weight:600;color:var(--white);margin-bottom:4px">EHR_Note_Patient_4821.txt</div>
+              <div class="upload-text">Uploaded · Processing complete · 0.8s</div>
+            </div>
+            <div class="adr-result-header">EXTRACTED ENTITIES (6 found)</div>
+            <div class="entity-row">
+              <span class="entity-type drug-tag">DRUG</span>
+              <span class="entity-text">Pembrolizumab 200mg IV</span>
+              <span class="entity-code">RxNorm: 1547551</span>
+            </div>
+            <div class="entity-row">
+              <span class="entity-type reaction-tag">ADR</span>
+              <span class="entity-text">Immune-mediated pneumonitis</span>
+              <span class="entity-code">PT: 10048947 · 96%</span>
+            </div>
+            <div class="entity-row">
+              <span class="entity-type reaction-tag">ADR</span>
+              <span class="entity-text">Grade 3 dyspnoea</span>
+              <span class="entity-code">PT: 10013968 · 91%</span>
+            </div>
+            <div class="entity-row">
+              <span class="entity-type demo-tag">DEMO</span>
+              <span class="entity-text">Female, 58 years, 72kg</span>
+              <span class="entity-code">DEMO confirmed</span>
+            </div>
+            <div class="entity-row">
+              <span class="entity-type drug-tag">DOSAGE</span>
+              <span class="entity-text">200mg Q3W · IV infusion</span>
+              <span class="entity-code">Cycle 4 Day 1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ICSR -->
+    <div class="screen-content" id="sc-icsr">
+      <div class="screen-layout">
+        <div class="screen-desc">
+          <h3>ICSR Generation<br>& Review</h3>
+          <p>AI-extracted entities are automatically populated into the ICH E2B(R3) ICSR structure. PV scientists review pre-filled fields, make corrections where needed, and approve for E2B XML export.</p>
+          <ul class="screen-features">
+            <li>Auto-populated E2B(R3) mandatory fields from NER output</li>
+            <li>Inline field validation with regulatory rule checks</li>
+            <li>Seriousness assessment flags (death, hospitalisation, life-threatening)</li>
+            <li>MedDRA PT codes pre-filled with confidence indicator</li>
+            <li>One-click E2B XML generation and schema validation</li>
+            <li>Electronic signature workflow for medical reviewer approval</li>
+          </ul>
+        </div>
+        <div class="screen-mock">
+          <div class="icsr-mock">
+            <div class="icsr-section">
+              <div class="icsr-section-title">C.1 — Case Identification</div>
+              <div class="icsr-row"><div class="icsr-label">Case ID</div><div class="icsr-val">CASE-2026-04821</div></div>
+              <div class="icsr-row"><div class="icsr-label">Received Date</div><div class="icsr-val">2026-03-09</div></div>
+              <div class="icsr-row"><div class="icsr-label">Report Type</div><div class="icsr-val">Spontaneous</div></div>
+            </div>
+            <div class="icsr-section">
+              <div class="icsr-section-title">D — Patient Information</div>
+              <div class="icsr-row"><div class="icsr-label">Age / Sex</div><div class="icsr-val">58Y / Female</div></div>
+              <div class="icsr-row"><div class="icsr-label">Weight</div><div class="icsr-val">72 kg</div></div>
+              <div class="icsr-row"><div class="icsr-label">Indication</div><div class="icsr-val">Non-small cell lung cancer</div></div>
+            </div>
+            <div class="icsr-section">
+              <div class="icsr-section-title">E — Adverse Reaction</div>
+              <div class="icsr-row"><div class="icsr-label">MedDRA PT</div><div class="icsr-val">Pneumonitis [10048947]</div></div>
+              <div class="icsr-row"><div class="icsr-label">Seriousness</div><div class="icsr-val" style="color:var(--rose)">Hospitalisation ⚠</div></div>
+              <div class="icsr-row"><div class="icsr-label">Outcome</div><div class="icsr-val">Recovered/Resolving</div></div>
+            </div>
+            <div class="icsr-actions">
+              <button class="icsr-btn icsr-export">⬇ Export E2B(R3) XML</button>
+              <button class="icsr-btn icsr-review" style="border:1px solid var(--border);background:transparent;color:var(--muted)">✎ Edit Fields</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="screen-content" id="sc-analytics">
+      <div class="screen-layout">
+        <div class="screen-desc">
+          <h3>Analytics &<br>Signal Detection</h3>
+          <p>Executive-level and operational analytics dashboards showing ADR trends, disproportionality signals, processing time trends, and SLA compliance—all driven by live FAERS data integration.</p>
+          <ul class="screen-features">
+            <li>ROR/PRR disproportionality calculations by drug-reaction pair</li>
+            <li>Monthly case volume trends with therapeutic area breakdown</li>
+            <li>Top 20 drugs by ADR frequency (interactive bar chart)</li>
+            <li>Processing time trend vs. SLA target (dual-axis line chart)</li>
+            <li>Geographic case origin world map (if reporter country available)</li>
+            <li>Exportable PDF/CSV reports for PSMF and PV system reviews</li>
+          </ul>
+        </div>
+        <div class="screen-mock">
+          <div class="analytics-mock">
+            <div class="analytics-header">SIGNAL DETECTION — DISPROPORTIONALITY ANALYSIS</div>
+            <div class="trend-line-placeholder">
+              <svg viewBox="0 0 300 60" preserveAspectRatio="none">
+                <polyline points="0,55 25,48 50,40 75,38 100,30 125,25 150,28 175,20 200,15 225,18 250,10 275,8 300,5" fill="none" stroke="rgba(0,201,167,0.8)" stroke-width="2"/>
+                <polyline points="0,55 25,48 50,40 75,38 100,30 125,25 150,28 175,20 200,15 225,18 250,10 275,8 300,5" fill="rgba(0,201,167,0.08)" stroke="none"/>
+              </svg>
+            </div>
+            <div style="font-size:0.7rem;color:var(--muted);margin-bottom:8px;font-weight:600">TOP SIGNALS THIS MONTH</div>
+            <div class="signal-rows">
+              <div class="signal-row">
+                <div class="signal-drug">Pembrolizumab → Pneumonitis</div>
+                <div class="signal-ror high">ROR 14.2 ↑</div>
+              </div>
+              <div class="signal-row">
+                <div class="signal-drug">Warfarin → Haemorrhage</div>
+                <div class="signal-ror high">ROR 8.7 ↑</div>
+              </div>
+              <div class="signal-row">
+                <div class="signal-drug">Metformin → Lactic Acidosis</div>
+                <div class="signal-ror med">ROR 4.1 →</div>
+              </div>
+              <div class="signal-row">
+                <div class="signal-drug">Adalimumab → Injection Site</div>
+                <div class="signal-ror low">ROR 2.3 ↓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="screen-content" id="sc-admin">
+      <div class="screen-layout">
+        <div class="screen-desc">
+          <h3>Admin Control<br>Panel</h3>
+          <p>A comprehensive administration interface for IT and compliance officers. Manage users, configure regulatory profiles, access immutable audit logs, and download compliance documentation for GxP inspections.</p>
+          <ul class="screen-features">
+            <li>User provisioning with role assignment (Analyst/Reviewer/Admin)</li>
+            <li>Immutable audit log with user, timestamp, and action records</li>
+            <li>Regulatory profile configuration (FDA/EMA/PMDA)</li>
+            <li>AI model confidence threshold adjustment</li>
+            <li>MedDRA dictionary version management (bi-annual updates)</li>
+            <li>System health monitoring and API usage statistics</li>
+          </ul>
+        </div>
+        <div class="screen-mock">
+          <div class="admin-mock">
+            <table class="admin-table">
+              <thead>
+                <tr><th>User</th><th>Role</th><th>Last Active</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div style="font-size:0.75rem;font-weight:600">Dr. R. Sharma</div><div style="font-size:0.68rem;color:var(--muted)">rsh@pharma.com</div></td>
+                  <td><span class="role-badge reviewer-role">Reviewer</span></td>
+                  <td style="color:var(--muted)">Today, 09:14</td>
+                  <td class="status-on">● Active</td>
+                </tr>
+                <tr>
+                  <td><div style="font-size:0.75rem;font-weight:600">M. Patel</div><div style="font-size:0.68rem;color:var(--muted)">mpatel@pharma.com</div></td>
+                  <td><span class="role-badge analyst-role">Analyst</span></td>
+                  <td style="color:var(--muted)">Today, 08:52</td>
+                  <td class="status-on">● Active</td>
+                </tr>
+                <tr>
+                  <td><div style="font-size:0.75rem;font-weight:600">K. Singh</div><div style="font-size:0.68rem;color:var(--muted)">ksingh@pharma.com</div></td>
+                  <td><span class="role-badge analyst-role">Analyst</span></td>
+                  <td style="color:var(--muted)">Yesterday</td>
+                  <td class="status-on">● Active</td>
+                </tr>
+                <tr>
+                  <td><div style="font-size:0.75rem;font-weight:600">A. Gupta</div><div style="font-size:0.68rem;color:var(--muted)">agupta@pharma.com</div></td>
+                  <td><span class="role-badge admin-role">Admin</span></td>
+                  <td style="color:var(--muted)">Today, 07:30</td>
+                  <td class="status-on">● Active</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="margin-top:14px;padding:10px;background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:6px;font-size:0.72rem;color:var(--amber)">
+              ⚠ MedDRA v27.0 release available — Schedule update for 2026-04-01
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TECH STACK ══ -->
+<section id="tech">
+  <div class="container">
+    <div class="section-label">Technical Architecture</div>
+    <h2 class="section-title">Production-Grade Stack</h2>
+    <p class="section-sub">Every technology chosen for enterprise reliability, regulatory auditability, and AI performance.</p>
+
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-layer">Frontend</div>
+        <div class="tech-stack-list">
+          <div class="tech-item">React.js 18 + Next.js 14</div>
+          <div class="tech-item">TypeScript</div>
+          <div class="tech-item">Tailwind CSS</div>
+          <div class="tech-item">Recharts / D3.js</div>
+          <div class="tech-item">Capacitor (Android PWA)</div>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Backend API</div>
+        <div class="tech-stack-list">
+          <div class="tech-item">Python 3.11 / FastAPI</div>
+          <div class="tech-item">Pydantic v2</div>
+          <div class="tech-item">Celery (Task Queue)</div>
+          <div class="tech-item">Redis (Cache/Queue)</div>
+          <div class="tech-item">JWT + OAuth 2.0</div>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">AI / NLP Models</div>
+        <div class="tech-stack-list">
+          <div class="tech-item">BioBERT (fine-tuned NER)</div>
+          <div class="tech-item">HuggingFace Transformers</div>
+          <div class="tech-item">spaCy (preprocessing)</div>
+          <div class="tech-item">Sentence-BERT (MedDRA)</div>
+          <div class="tech-item">AWS SageMaker (serving)</div>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Database</div>
+        <div class="tech-stack-list">
+          <div class="tech-item">PostgreSQL 15 (RDS)</div>
+          <div class="tech-item">ElasticSearch 8 (search)</div>
+          <div class="tech-item">AWS S3 (document store)</div>
+          <div class="tech-item">Redis Cluster (cache)</div>
+          <div class="tech-item">AWS Backup (DR)</div>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Cloud & DevOps</div>
+        <div class="tech-stack-list">
+          <div class="tech-item">AWS (primary cloud)</div>
+          <div class="tech-item">Kubernetes (EKS)</div>
+          <div class="tech-item">Docker / ECR</div>
+          <div class="tech-item">GitHub Actions (CI/CD)</div>
+          <div class="tech-item">Terraform (IaC)</div>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Security & Compliance</div>
+        <div class="tech-stack-list">
+          <div class="tech-item">AWS KMS (AES-256)</div>
+          <div class="tech-item">TLS 1.3 (in transit)</div>
+          <div class="tech-item">SOC 2 Type II controls</div>
+          <div class="tech-item">GDPR data residency</div>
+          <div class="tech-item">21 CFR Part 11 audit trail</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DATA MODEL ══ -->
+<section id="data-model">
+  <div class="container">
+    <div class="section-label">Database Design</div>
+    <h2 class="section-title">Data Structure</h2>
+    <p class="section-sub">Six core tables linked by case and report identifiers, ensuring full traceability from source document to E2B submission.</p>
+    <div class="tables-grid">
+      <div class="db-table">
+        <div class="db-table-header"><span class="db-icon">👤</span><span class="db-table-name">users</span></div>
+        <div class="db-fields">
+          <div class="db-field"><span class="field-name pk">user_id</span><span class="field-type">UUID PK</span></div>
+          <div class="db-field"><span class="field-name">email</span><span class="field-type">VARCHAR UNIQUE</span></div>
+          <div class="db-field"><span class="field-name">role</span><span class="field-type">ENUM</span></div>
+          <div class="db-field"><span class="field-name">org_id</span><span class="field-type">UUID FK</span></div>
+          <div class="db-field"><span class="field-name">created_at</span><span class="field-type">TIMESTAMP</span></div>
+          <div class="db-field"><span class="field-name">last_login</span><span class="field-type">TIMESTAMP</span></div>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-header"><span class="db-icon">📄</span><span class="db-table-name">adr_reports</span></div>
+        <div class="db-fields">
+          <div class="db-field"><span class="field-name pk">report_id</span><span class="field-type">UUID PK</span></div>
+          <div class="db-field"><span class="field-name fk">uploaded_by</span><span class="field-type">UUID FK → users</span></div>
+          <div class="db-field"><span class="field-name">source_type</span><span class="field-type">ENUM</span></div>
+          <div class="db-field"><span class="field-name">raw_text</span><span class="field-type">TEXT</span></div>
+          <div class="db-field"><span class="field-name">pipeline_status</span><span class="field-type">ENUM</span></div>
+          <div class="db-field"><span class="field-name">created_at</span><span class="field-type">TIMESTAMP</span></div>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-header"><span class="db-icon">💊</span><span class="db-table-name">drug_entities</span></div>
+        <div class="db-fields">
+          <div class="db-field"><span class="field-name pk">entity_id</span><span class="field-type">UUID PK</span></div>
+          <div class="db-field"><span class="field-name fk">report_id</span><span class="field-type">UUID FK → adr_reports</span></div>
+          <div class="db-field"><span class="field-name">drug_name</span><span class="field-type">VARCHAR</span></div>
+          <div class="db-field"><span class="field-name">rxnorm_code</span><span class="field-type">VARCHAR</span></div>
+          <div class="db-field"><span class="field-name">dosage</span><span class="field-type">VARCHAR</span></div>
+          <div class="db-field"><span class="field-name">confidence</span><span class="field-type">FLOAT</span></div>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-header"><span class="db-icon">⚠️</span><span class="db-table-name">reaction_entities</span></div>
+        <div class="db-fields">
+          <div class="db-field"><span class="field-name pk">reaction_id</span><span class="field-type">UUID PK</span></div>
+          <div class="db-field"><span class="field-name fk">report_id</span><span class="field-type">UUID FK → adr_reports</span></div>
+          <div class="db-field"><span class="field-name">raw_term</span><span class="field-type">VARCHAR</span></div>
+          <div class="db-field"><span class="field-name">meddra_pt</span><span class="field-type">VARCHAR</span></div>
+          <div class="db-field"><span class="field-name">meddra_pt_code</span><span class="field-type">INTEGER</span></div>
+          <div class="db-field"><span class="field-name">confidence</span><span class="field-type">FLOAT</span></div>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-header"><span class="db-icon">📋</span><span class="db-table-name">icsr_records</span></div>
+        <div class="db-fields">
+          <div class="db-field"><span class="field-name pk">icsr_id</span><span class="field-type">UUID PK</span></div>
+          <div class="db-field"><span class="field-name fk">report_id</span><span class="field-type">UUID FK → adr_reports</span></div>
+          <div class="db-field"><span class="field-name">e2b_xml</span><span class="field-type">XML / TEXT</span></div>
+          <div class="db-field"><span class="field-name">status</span><span class="field-type">ENUM</span></div>
+          <div class="db-field"><span class="field-name fk">approved_by</span><span class="field-type">UUID FK → users</span></div>
+          <div class="db-field"><span class="field-name">submitted_at</span><span class="field-type">TIMESTAMP</span></div>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-header"><span class="db-icon">🔍</span><span class="db-table-name">audit_logs</span></div>
+        <div class="db-fields">
+          <div class="db-field"><span class="field-name pk">log_id</span><span class="field-type">UUID PK</span></div>
+          <div class="db-field"><span class="field-name fk">user_id</span><span class="field-type">UUID FK → users</span></div>
+          <div class="db-field"><span class="field-name">action</span><span class="field-type">VARCHAR</span></div>
+          <div class="db-field"><span class="field-name">entity_type</span><span class="field-type">VARCHAR</span></div>
+          <div class="db-field"><span class="field-name">entity_id</span><span class="field-type">UUID</span></div>
+          <div class="db-field"><span class="field-name">timestamp</span><span class="field-type">TIMESTAMP (immutable)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BUSINESS IMPACT ══ -->
+<section id="impact">
+  <div class="container">
+    <div class="section-label">Business Case</div>
+    <h2 class="section-title">Measurable Impact<br>on Day One</h2>
+
+    <div class="impact-grid">
+      <div class="impact-stats">
+        <div class="impact-stat">
+          <div class="impact-num">55%</div>
+          <div class="impact-text">
+            <h4>Faster Case Processing</h4>
+            <p>Mean processing time reduced from 90 to 40 minutes per ICSR case, exceeding the 50% target across all therapeutic areas.</p>
+          </div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-num">90%</div>
+          <div class="impact-text">
+            <h4>ADR Extraction F1-Score</h4>
+            <p>BioBERT NER achieves 92% precision and 89% recall, meeting or exceeding expert-level human annotation accuracy.</p>
+          </div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-num">$3.5M</div>
+          <div class="impact-text">
+            <h4>Annual Cost Savings</h4>
+            <p>For a pharmaceutical company processing 60,000 cases/year, the AI pipeline saves approximately $3.5M in labour costs annually.</p>
+          </div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-num">600%</div>
+          <div class="impact-text">
+            <h4>Year-1 ROI</h4>
+            <p>With $500K SaaS platform cost against $4M labour savings, the platform delivers a 600% return on investment in the first year.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="roi-card">
+        <div class="roi-title">ROI Calculator<br><span style="font-size:0.85rem;color:var(--muted);font-family:var(--sans);font-weight:300">Enterprise (60,000 cases/year)</span></div>
+        <div class="roi-row"><div class="roi-label">Annual cases processed</div><div class="roi-val">60,000</div></div>
+        <div class="roi-row"><div class="roi-label">Manual: time per case</div><div class="roi-val">90 min</div></div>
+        <div class="roi-row"><div class="roi-label">AI: time per case</div><div class="roi-val">40 min</div></div>
+        <div class="roi-row"><div class="roi-label">Labour cost @ $80/hr</div><div class="roi-val">$7,200,000</div></div>
+        <div class="roi-row"><div class="roi-label">AI platform cost (SaaS)</div><div class="roi-val">$500,000</div></div>
+        <div class="roi-row"><div class="roi-label">Post-AI labour cost</div><div class="roi-val">$3,200,000</div></div>
+        <div class="roi-total">
+          <span class="roi-label">Net Annual Savings</span>
+          <span class="roi-val">$3,500,000</span>
+        </div>
+        <div style="text-align:center;margin-top:20px">
+          <button class="btn-primary" style="font-size:0.85rem;padding:11px 28px">Calculate My ROI →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAERS INTEGRATION ══ -->
+<section id="faers">
+  <div class="container">
+    <div class="section-label">Data Integration</div>
+    <h2 class="section-title">31M FAERS Cases.<br>Always Connected.</h2>
+
+    <div class="faers-layout">
+      <div class="faers-desc">
+        <h3>Real-Time FAERS Integration</h3>
+        <p>PharmaAI Guard connects directly to the openFDA FAERS REST API, providing your team with population-level adverse event context for every case you process.</p>
+        <p>Query by drug name, MedDRA PT, date range, seriousness, or reporter type — and visualise FAERS trends alongside your own case database in a unified analytics workspace.</p>
+        <div class="endpoint-box">
+          <div class="endpoint-label">openFDA FAERS Endpoint</div>
+          https://api.fda.gov/drug/event.json<br>
+          ?search=patient.drug.medicinalproduct<br>
+          :"PEMBROLIZUMAB"<br>
+          &count=patient.reaction<br>
+          .reactionmeddrapt.exact
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <div class="compliance-badge" style="font-size:0.75rem;padding:6px 14px;color:var(--teal);border-color:var(--border-t)">openFDA Certified</div>
+          <div class="compliance-badge" style="font-size:0.75rem;padding:6px 14px;color:var(--teal);border-color:var(--border-t)">MedDRA v26.0</div>
+          <div class="compliance-badge" style="font-size:0.75rem;padding:6px 14px;color:var(--teal);border-color:var(--border-t)">ICH E2B(R3)</div>
+        </div>
+      </div>
+
+      <div class="faers-stats-grid">
+        <div class="faers-stat-card">
+          <div class="faers-stat-num">31M</div>
+          <div class="faers-stat-label">Total FAERS reports (2004–2024)</div>
+        </div>
+        <div class="faers-stat-card">
+          <div class="faers-stat-num">2M+</div>
+          <div class="faers-stat-label">New reports per year (2024)</div>
+        </div>
+        <div class="faers-stat-card">
+          <div class="faers-stat-num">84</div>
+          <div class="faers-stat-label">Quarterly datasets available</div>
+        </div>
+        <div class="faers-stat-card">
+          <div class="faers-stat-num">7</div>
+          <div class="faers-stat-label">Data tables per quarter (DEMO, DRUG, REAC, INDI, OUTC, THER, RPSR)</div>
+        </div>
+        <div class="faers-stat-card" style="grid-column:span 2">
+          <div class="faers-stat-num" style="font-size:1.4rem">FAERS 2004–2024</div>
+          <div class="faers-stat-label" style="margin-top:6px">CAGR of ~5.4% in report volume. COVID-19 vaccines represent the largest single-year surge (2021). Top suspect drug classes: analgesics, anticoagulants, immunomodulators, chemotherapy agents.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-header">
+      <div class="section-label">Subscription Plans</div>
+      <h2 class="section-title">Transparent Pricing.<br>Scale as You Grow.</h2>
+      <p class="section-sub" style="margin:0 auto">From biotech start-ups to Big Pharma global operations — one platform, right-sized for your volume.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">$24K<span>/year</span></div>
+        <div class="plan-cases">Up to 1,000 cases/year</div>
+        <ul class="plan-features-list">
+          <li>Full AI ADR extraction pipeline</li>
+          <li>Automated MedDRA coding</li>
+          <li>ICSR generation & E2B export</li>
+          <li>FAERS data integration</li>
+          <li>Up to 5 user seats</li>
+          <li>Email support (48hr SLA)</li>
+          <li>Standard analytics dashboard</li>
+        </ul>
+        <button class="plan-btn">Get Started</button>
+      </div>
+
+      <div class="plan-card featured">
+        <div class="plan-name">Professional</div>
+        <div class="plan-price">$120K<span>/year</span></div>
+        <div class="plan-cases">Up to 10,000 cases/year</div>
+        <ul class="plan-features-list">
+          <li>Everything in Starter</li>
+          <li>Priority AI processing queue</li>
+          <li>Advanced signal analytics (ROR/PRR)</li>
+          <li>EMA EVWEB integration</li>
+          <li>Up to 25 user seats</li>
+          <li>24/5 phone + email support</li>
+          <li>CSV validation support package</li>
+          <li>Custom MedDRA synonym library</li>
+        </ul>
+        <button class="plan-btn">Start Free Trial</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">Custom</div>
+        <div class="plan-cases">Unlimited cases/year</div>
+        <ul class="plan-features-list">
+          <li>Everything in Professional</li>
+          <li>Dedicated AWS infrastructure</li>
+          <li>Model fine-tuning on client data</li>
+          <li>FDA ESG + PMDA integration</li>
+          <li>Unlimited user seats</li>
+          <li>24/7 dedicated support team</li>
+          <li>SLA guarantee (99.9% uptime)</li>
+          <li>On-premise deployment option</li>
+          <li>Custom integrations (Argus, ARISg)</li>
+        </ul>
+        <button class="plan-btn">Contact Sales</button>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:40px;color:var(--muted);font-size:0.82rem">
+      All plans include: HIPAA-compliant data handling · GDPR data residency controls · 21 CFR Part 11 audit trail · AES-256 encryption
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">⚕ PharmaAI Guard</div>
+        <div class="footer-brand-desc">AI-powered pharmacovigilance platform automating ADR extraction and ICSR submission for pharmaceutical companies, CROs, and regulatory consulting firms worldwide.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#">ADR Extraction</a></li>
+          <li><a href="#">MedDRA Coding</a></li>
+          <li><a href="#">ICSR Builder</a></li>
+          <li><a href="#">E2B Export</a></li>
+          <li><a href="#">Signal Analytics</a></li>
+          <li><a href="#">FAERS Explorer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Research</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Regulatory</h4>
+        <ul>
+          <li><a href="#">21 CFR Part 11</a></li>
+          <li><a href="#">ICH E2B(R3)</a></li>
+          <li><a href="#">GDPR Policy</a></li>
+          <li><a href="#">SOC 2 Report</a></li>
+          <li><a href="#">Validation Docs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 PharmaAI Guard. MBA Research Project — Pharmaceutical Management.</div>
+      <div class="footer-badges">
+        <div class="compliance-badge">HIPAA</div>
+        <div class="compliance-badge">GDPR</div>
+        <div class="compliance-badge">21 CFR Pt.11</div>
+        <div class="compliance-badge">ICH E2B(R3)</div>
+        <div class="compliance-badge">SOC 2</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showScreen(id, btn) {
+  document.querySelectorAll('.screen-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('sc-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Intersection observer for subtle entrance animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feature-card, .role-card, .plan-card, .db-table, .tech-card, .kpi-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
